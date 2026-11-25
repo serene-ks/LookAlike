@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.*
+
+# Temporary experiment outputs
+chunk_aggregation_results.csv
+
+# Local datasets
+nlp/dataset/
+
+# Local trained model
+nlp/models/distilbert_phishing_model/
+
+# Temporary NLP experiments and debugging scripts
+test_all_chunks_raw.py
+test_chunk_aggregation.py
+test_chunk_context.py
+test_chunking.py
+test_context_sensitivity.py
+test_exact_raw.py
+test_exact_reproduction.py
+test_final_long_email_eval.py
+test_length_distribution.py
+test_long_emails.py
+test_multi_email_context.py
+test_raw_model.py
+test_token_roundtrip.py
+test_token_truncation.py
+test_training_samples.py

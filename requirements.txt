@@ -1,0 +1,7 @@
+pandas
+scikit-learn
+transformers
+
+--extra-index-url https://download.pytorch.org/whl/cu134
+torch
+torchvision
