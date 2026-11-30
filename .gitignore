@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training outputs and checkpoints
+runs/
+last.pt
+*.onnx
+*.engine
+
+# Generated visualizations
+contact_form.jpg
+form_detection.jpg
+
+# Temporary files
+*.log
+*.tmp
+
+# Dataset files
+datasets/
+*.zip
+
+# Environment variables and secrets
+.env
+.env.*
