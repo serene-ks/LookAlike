@@ -11,32 +11,52 @@ from .evidence_detector import EmailEvidenceDetector
 
 class PhishingIntentClassifier:
 
+    
     def __init__(self, model_path=None):
 
         self.device = torch.device(
             "cuda" if torch.cuda.is_available() else "cpu"
         )
 
-        if model_path is None:
-            model_path = (
-                Path(__file__).resolve().parent
-                / "models"
-                / "distilbert_phishing_model"
-            )
+        default_local_path = (
+            Path(__file__).resolve().parent
+            / "models"
+            / "distilbert_phishing_model"
+        )
 
-        self.model_path = Path(model_path)
+        self.huggingface_model_id = (
+            "wizm0hit/lookalike-distilbert-phishing"
+        )
 
-        if not self.model_path.exists():
-            raise FileNotFoundError(
-                f"Model directory not found: {self.model_path}"
-            )
+        # Prefer an explicitly supplied local model.
+        if model_path is not None:
+            self.model_path = Path(model_path)
+
+            if not self.model_path.exists():
+                raise FileNotFoundError(
+                    f"Model directory not found: {self.model_path}"
+                )
+
+            model_source = str(self.model_path)
+
+        # Otherwise, use the existing local model if available.
+        elif default_local_path.exists():
+            self.model_path = default_local_path
+            model_source = str(self.model_path)
+
+        # Download from Hugging Face if no local model exists.
+        else:
+            self.model_path = None
+            model_source = self.huggingface_model_id
+
+            print("Local model not found. Loading from Hugging Face...")
 
         self.tokenizer = AutoTokenizer.from_pretrained(
-            str(self.model_path)
+            model_source
         )
 
         self.model = AutoModelForSequenceClassification.from_pretrained(
-            str(self.model_path)
+            model_source
         )
 
         self.model.to(self.device)
@@ -51,6 +71,8 @@ class PhishingIntentClassifier:
         self.evidence_detector = EmailEvidenceDetector()
 
         print(f"NLP Classifier loaded on: {self.device}")
+        print(f"Model source: {model_source}")
+
 
     
     def _predict_chunks(self, email_text):
