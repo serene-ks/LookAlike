@@ -1,0 +1,94 @@
+{
+  "brands": [
+    {
+      "name": "Microsoft",
+      "aliases": ["microsoft", "microsoft 365", "office 365", "office365", "outlook", "onedrive", "sharepoint", "azure", "msft"],
+      "official_domains": ["microsoft.com", "office.com", "live.com", "outlook.com", "microsoftonline.com", "onedrive.com", "azure.com", "msftauth.net"],
+      "brand_colors_rgb": [[0, 120, 212], [242, 80, 34], [127, 186, 0], [0, 164, 239], [255, 185, 0]]
+    },
+    {
+      "name": "Google",
+      "aliases": ["google", "gmail", "google workspace", "google drive", "gsuite", "youtube"],
+      "official_domains": ["google.com", "gmail.com", "accounts.google.com", "drive.google.com", "googleapis.com", "youtube.com"],
+      "brand_colors_rgb": [[66, 133, 244], [234, 67, 53], [251, 188, 5], [52, 168, 83]]
+    },
+    {
+      "name": "PayPal",
+      "aliases": ["paypal", "paypal billing", "paypal security"],
+      "official_domains": ["paypal.com", "paypalobjects.com"],
+      "brand_colors_rgb": [[0, 48, 135], [0, 112, 186], [0, 156, 222]]
+    },
+    {
+      "name": "Apple",
+      "aliases": ["apple", "icloud", "apple id", "itunes", "app store"],
+      "official_domains": ["apple.com", "icloud.com", "mzstatic.com"],
+      "brand_colors_rgb": [[0, 0, 0], [85, 85, 85], [0, 113, 227]]
+    },
+    {
+      "name": "Amazon",
+      "aliases": ["amazon", "aws", "amazon prime", "amazon web services"],
+      "official_domains": ["amazon.com", "amazon.in", "amazon.co.uk", "aws.amazon.com", "signin.aws.amazon.com"],
+      "brand_colors_rgb": [[255, 153, 0], [35, 47, 62], [20, 110, 180]]
+    },
+    {
+      "name": "Meta",
+      "aliases": ["facebook", "meta", "instagram", "whatsapp"],
+      "official_domains": ["facebook.com", "meta.com", "instagram.com", "whatsapp.com", "fb.com"],
+      "brand_colors_rgb": [[24, 119, 242], [0, 100, 224]]
+    },
+    {
+      "name": "Netflix",
+      "aliases": ["netflix"],
+      "official_domains": ["netflix.com", "nflxext.com"],
+      "brand_colors_rgb": [[229, 9, 20], [34, 31, 31]]
+    },
+    {
+      "name": "LinkedIn",
+      "aliases": ["linkedin"],
+      "official_domains": ["linkedin.com", "licdn.com"],
+      "brand_colors_rgb": [[10, 102, 194]]
+    },
+    {
+      "name": "Dropbox",
+      "aliases": ["dropbox"],
+      "official_domains": ["dropbox.com", "dropboxstatic.com"],
+      "brand_colors_rgb": [[0, 97, 255]]
+    },
+    {
+      "name": "DocuSign",
+      "aliases": ["docusign"],
+      "official_domains": ["docusign.com", "docusign.net"],
+      "brand_colors_rgb": [[76, 0, 255], [255, 200, 0]]
+    },
+    {
+      "name": "Chase",
+      "aliases": ["chase", "jpmorgan chase", "chase bank"],
+      "official_domains": ["chase.com", "jpmorgan.com", "jpmorganchase.com"],
+      "brand_colors_rgb": [[17, 122, 202], [11, 79, 130]]
+    },
+    {
+      "name": "HDFC Bank",
+      "aliases": ["hdfc", "hdfc bank", "hdfcbank"],
+      "official_domains": ["hdfcbank.com"],
+      "brand_colors_rgb": [[0, 76, 143], [237, 35, 42]]
+    },
+    {
+      "name": "State Bank of India",
+      "aliases": ["sbi", "state bank of india", "onlinesbi", "yono"],
+      "official_domains": ["sbi.co.in", "onlinesbi.sbi", "onlinesbi.com"],
+      "brand_colors_rgb": [[40, 0, 113], [0, 169, 224]]
+    },
+    {
+      "name": "Adobe",
+      "aliases": ["adobe", "adobe sign", "adobe cloud", "acrobat"],
+      "official_domains": ["adobe.com", "adobesign.com"],
+      "brand_colors_rgb": [[255, 0, 0], [235, 16, 0]]
+    },
+    {
+      "name": "GitHub",
+      "aliases": ["github"],
+      "official_domains": ["github.com", "githubusercontent.com"],
+      "brand_colors_rgb": [[36, 41, 47]]
+    }
+  ]
+}

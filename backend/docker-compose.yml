@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lookalike-postgres
+    environment:
+      POSTGRES_DB: lookalike
+      POSTGRES_USER: lookalike
+      POSTGRES_PASSWORD: lookalike_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lookalike"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  slm-runtime:
+    image: ollama/ollama:latest
+    container_name: lookalike-slm-runtime
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    # Pull qwen2.5:3b once started:
+    # docker exec lookalike-slm-runtime ollama pull qwen2.5:3b
+
+  backend-api:
+    build: .
+    container_name: lookalike-backend-api
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+asyncpg://lookalike:lookalike_dev_password@postgres:5432/lookalike
+      OLLAMA_BASE_URL: http://slm-runtime:11434
+      OLLAMA_MODEL: qwen2.5:3b
+      SLM_ENABLED: "true"
+      DNS_LOOKUP_ENABLED: "true"
+      PLAYWRIGHT_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - screenshot_cache:/app/storage/screenshots
+
+volumes:
+  postgres_data:
+  ollama_models:
+  screenshot_cache:
