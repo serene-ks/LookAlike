@@ -3,11 +3,21 @@ __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+*.egg-info/
 
 # Virtual environments
 venv/
+venv310/
 .venv/
 env/
+**/venv/
+**/venv310/
+**/.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+.env/
 
 # IDE
 .vscode/
@@ -22,18 +32,21 @@ last.pt
 *.onnx
 *.engine
 
-# Generated visualizations
+# Generated model outputs and visualizations
+outputs/
+**/outputs/
+**/results/
 contact_form.jpg
 form_detection.jpg
 
-# Temporary files
-*.log
-*.tmp
-
-# Dataset files
+# Dataset and temporary files
 datasets/
 *.zip
+*.cache
+*.log
+*.tmp
+# Large model checkpoints hosted on Hugging Face
+*.pthbackup-brand-git/
 
-# Environment variables and secrets
-.env
-.env.*
+backup-brand-git/
+*.pth

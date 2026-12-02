@@ -1,0 +1,40 @@
+# LookAlike – Combined Form Detection and Logo Detection Dependencies
+#
+# Install PyTorch and TorchVision separately using the wheel index that matches
+# your CUDA version. The logo-inference environment was validated with:
+#   torch==2.1.0+cu121
+#   torchvision==0.16.0+cu121
+#
+# Example for that validated CUDA 12.1 environment:
+#   pip install torch==2.1.0+cu121 torchvision==0.16.0+cu121 --index-url https://download.pytorch.org/whl/cu121
+
+# Core computer vision and image processing
+numpy==1.26.4
+opencv-python>=4.7.0
+Pillow>=9.4.0
+matplotlib>=3.6.0
+PyYAML>=6.0
+tqdm>=4.64.0
+requests>=2.28.0
+
+# Form detection (YOLO) and OCR
+ultralytics
+pytesseract
+# Tesseract OCR must also be installed as a system application.
+
+# YOLOv7 utilities
+seaborn>=0.12.0
+tensorboard>=2.12.0
+thop>=0.0.31
+
+# RTMDet / MMDetection
+mmengine==0.10.5
+mmcv>=2.0.0
+mmdet>=3.0.0
+
+# Optional: experiment logging
+wandb>=0.15.0
+
+# Optional: ONNX export and inference
+onnx>=1.14.0
+onnxruntime>=1.15.0

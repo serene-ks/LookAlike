@@ -1,4 +1,0 @@
-pytesseract
-ultralytics
-pathlib
-cv2
